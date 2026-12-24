@@ -1,0 +1,13 @@
+digraph G {
+rankdir=LR; bgcolor="transparent"; nodesep=.24; ranksep=.32;
+node [fontname="DejaVu Sans", shape=box, style="rounded,filled", color="#d1e3f6",fillcolor="#eaf3ff",fontcolor="#103455",margin=".17,.13"]; edge [color="#2476ab",penwidth=1.5,arrowsize=.7];
+"Phone browser" -> "TLS edge";
+"TLS edge" -> "Django views";
+"Django views" -> "Role + record scope";
+"Role + record scope" -> "Services";
+"Services" -> "SQLite";
+"Services" -> "Private documents";
+"Services" -> "Key directory";
+"Services" -> "Event chain";
+"Event chain" -> "Independent checkpoint";
+}

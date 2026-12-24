@@ -1,0 +1,14 @@
+digraph G {
+rankdir=LR; bgcolor="transparent"; nodesep=.24; ranksep=.32;
+node [fontname="DejaVu Sans", shape=box, style="rounded,filled", color="#d1e3f6",fillcolor="#eaf3ff",fontcolor="#103455",margin=".17,.13"]; edge [color="#2476ab",penwidth=1.5,arrowsize=.7];
+"Untrusted browser" -> "TLS \u00b7 login and files";
+"TLS \u00b7 login and files" -> "Nginx \u00b7 plaintext";
+"Nginx \u00b7 plaintext" -> "Local socket";
+"Local socket" -> "Django \u00b7 plaintext";
+"Django \u00b7 plaintext" -> "AES-GCM";
+"AES-GCM" -> "Private disk";
+"Django \u00b7 plaintext" -> "IDs only";
+"IDs only" -> "HMAC chain";
+"Django \u00b7 plaintext" -> "RSA-PSS";
+"RSA-PSS" -> "Signed decisions";
+}

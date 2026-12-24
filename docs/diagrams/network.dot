@@ -1,0 +1,12 @@
+digraph G {
+rankdir=LR; bgcolor="transparent"; nodesep=.24; ranksep=.32;
+node [fontname="DejaVu Sans", shape=box, style="rounded,filled", color="#d1e3f6",fillcolor="#eaf3ff",fontcolor="#103455",margin=".17,.13"]; edge [color="#2476ab",penwidth=1.5,arrowsize=.7];
+"Staff \u00b7 .20" -> "Host-only switch";
+"Host-only switch" -> "Server \u00b7 .10";
+"Server \u00b7 .10" -> "Nginx \u00b7 443";
+"Nginx \u00b7 443" -> "Unix socket";
+"Unix socket" -> "Gunicorn";
+"Monitor \u00b7 .30" -> "Host-only switch";
+"Staff \u00b7 .20" -> "Local capture";
+"Local capture" -> "Offline analysis \u00b7 .30";
+}
