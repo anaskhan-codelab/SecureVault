@@ -107,7 +107,9 @@ def operations(r):
         r,
         User.objects.filter(username__icontains=r.GET.get("q", "")[:32]).order_by("pk"),
     )
-    record(r.user, "it.directory", users)
+    changes = list(Change.objects.filter(outcome="pending"))
+    officers = list(User.objects.filter(role="officer", is_active=True))
+    record(r.user, "it.directory", [*users, *changes, *officers])
     return render(
         r,
         "operations.html",
@@ -118,8 +120,8 @@ def operations(r):
             users=users,
             page=users,
             policy=Policy.objects.get_or_create(pk=1)[0],
-            staff=User.objects.filter(role="officer", is_active=True),
-            changes=Change.objects.filter(outcome="pending"),
+            staff=officers,
+            changes=changes,
             roles=Role.choices,
         ),
     )

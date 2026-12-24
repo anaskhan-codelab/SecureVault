@@ -204,7 +204,7 @@ class Edit(forms.Form):
 def profile(r, pk=None):
     if pk is None and r.user.role != "customer":
         raise PermissionDenied
-    p = profiles(r.user).get(pk=pk or r.user.pk)
+    p = profiles(r.user).get(pk=r.user.pk if pk is None else pk)
     if r.method == "POST" and r.user.role != "customer":
         raise PermissionDenied
     data = service.identity(p)
@@ -331,7 +331,9 @@ def download(r, key):
 def notices(r):
     q = cases(r.user)
     if r.user.role == "customer":
-        for a in q.filter(state="approved", decision__loan__closed=None):
+        open_cases = list(q.filter(state="approved", decision__loan__closed=None))
+        record(r.user, "notices.checked", open_cases)
+        for a in open_cases:
             try:
                 service.reminders(r.user, a, service.statement(a))
             except Untrusted:

@@ -11,3 +11,4 @@ PyOTP==2.12.5
 qrcode==8.3.1
 reportlab==5.2.0
 sqlparse==0.6.1
+tzdata==2026.6; sys_platform == "win32"

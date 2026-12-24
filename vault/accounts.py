@@ -213,6 +213,8 @@ def accept(u, code):
 @sensitive_post_parameters()
 @route(public=True, methods=BOTH)
 def mfa(r):
+    if r.user.is_authenticated:
+        return redirect("dashboard")
     p = r.session.get("pending", {})
     u = User.objects.filter(
         pk=p.get("uid"), epoch=p.get("epoch"), is_active=True

@@ -1,0 +1,4 @@
+vault.crt: OK
+X509v3 Subject Alternative Name:
+    DNS:vault.test
+Isolated OpenSSL generation and trust check OK

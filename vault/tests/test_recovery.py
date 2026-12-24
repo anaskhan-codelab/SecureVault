@@ -63,6 +63,9 @@ class Resilience(TransactionTestCase):
             dest = Path(folder) / "restore"
             data = Path(folder) / "data"
             keys = Path(folder) / "keys"
+            from django.conf import settings
+
+            (settings.HOME / "files" / "orphan").write_bytes(b"exclude")
             for cmd, file, phrase in [
                 ("save", data, "a"),
                 ("verify", data, "a"),
@@ -74,6 +77,7 @@ class Resilience(TransactionTestCase):
                     call_command(
                         "backup", cmd, file=file, dest=dest, stdout=io.StringIO()
                     )
+            self.assertFalse((dest / "files" / "orphan").exists())
             with self.settings(HOME=dest, KEYS=dest / "keys"):
                 self.assertEqual(svc.statement(a)["raw"], 10003)
                 self.assertEqual(svc.document_data(a.document_set.first()), b"fixture")

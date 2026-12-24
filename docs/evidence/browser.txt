@@ -1,0 +1,5 @@
+customer1 Dashboard OK
+officer1 Dashboard OK
+auditor Dashboard OK
+it1 Dashboard OK
+All dashboard and viewport checks passed.

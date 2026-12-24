@@ -46,7 +46,21 @@ class Headers:
         self.get_response = get_response
 
     def __call__(self, r):
-        response = self.get_response(r)
+        # Refuse oversized requests before CSRF parses multipart uploads.
+        length = r.META.get("CONTENT_LENGTH") or "0"
+        if (
+            not length.isascii()
+            or not length.isdigit()
+            or len(length) > 12
+            or int(length) > settings.DATA_UPLOAD_MAX_MEMORY_SIZE
+        ):
+            from django.http import HttpResponse
+
+            response = HttpResponse(
+                "Request too large.", status=413, content_type="text/plain"
+            )
+        else:
+            response = self.get_response(r)
         response["Cache-Control"] = "no-store, private"
         response["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"

@@ -1,6 +1,6 @@
 """Encrypted snapshot and recovery kit. Only restore into a new offline directory."""
 
-import getpass, os, io, zipfile, sqlite3, tempfile
+import getpass, os, io, zipfile, sqlite3, tempfile, uuid
 from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
@@ -88,12 +88,17 @@ class Command(BaseCommand):
                         copy.execute("DELETE FROM django_session")
                         copy.execute("DELETE FROM vault_ticket")
                         copy.commit()
+                        # Read immutable file IDs from the same snapshot. Never include
+                        # request temp files or encrypted orphans left after rollback.
+                        names = [
+                            uuid.UUID(row[0]).hex
+                            for row in copy.execute("SELECT id FROM vault_document")
+                        ]
                         copy.close()
                         check_db(db)
                         files = [("vault.sqlite3", db)] + [
-                            ("files/" + f.name, f)
-                            for f in (home / "files").iterdir()
-                            if f.is_file()
+                            ("files/" + name, home / "files" / name)
+                            for name in names
                         ]
                         if (home / "checkpoint").exists():
                             files.append(("checkpoint", home / "checkpoint"))
