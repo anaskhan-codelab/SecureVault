@@ -1,0 +1,20 @@
+lab
+System check identified some issues:
+
+WARNINGS:
+?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.
+
+System check identified 1 issue (0 silenced).
+
+0 static files copied to '<private-home>/static', 14 unmodified.
+WSGI import, HTTP redirect, proxy HTTPS, login and registration, CSRF Secure, HSTS and collected CSS OK
+hosted
+System check identified some issues:
+
+WARNINGS:
+?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.
+
+System check identified 1 issue (0 silenced).
+
+0 static files copied to '<private-home>/static', 14 unmodified.
+WSGI import, HTTP redirect, proxy HTTPS, login and registration, CSRF Secure, HSTS and collected CSS OK
