@@ -1,1 +1,39 @@
-{% load static %}<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}"><title>SecureVault</title></head><body><main class="container">{% block content %}{% endblock %}</main></body></html>
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="{{ user.theme|default:'light' }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title|default:"Micro-finance" }} · SecureVault</title>
+<link rel="icon" href="{% static 'logo.svg' %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'app.css' %}">
+<script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+{% if chart %}<script src="{% static 'vendor/chart.umd.min.js' %}" defer></script>{% endif %}
+<script src="{% static 'app.js' %}" defer></script></head>
+<body class="{% if user.is_authenticated %}signed{% else %}guest{% endif %}">
+<a href="#main" class="visually-hidden-focusable">Skip to content</a>
+<header><div class="wrap bar">
+{% if user.is_authenticated %}<button class="icon menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu"><i data-lucide="menu"></i></button>{% endif %}
+<a href="/" class="brand"><img src="{% static 'logo.svg' %}" width="34" height="38" alt="">SecureVault</a>
+{% if not user.is_authenticated %}<nav class="links"><a href="/#services">Services</a><a href="/#calculator">Loan calculator</a><a href="/#security">Security</a></nav>{% endif %}
+<div class="actions"><form id="theme" method="post" action="/theme/">{% csrf_token %}<button class="icon" title="Switch theme" aria-label="Switch theme"><i data-lucide="moon"></i></button></form>
+{% if user.is_authenticated %}<a class="account" href="/dashboard/"><span>{{ user.username|slice:":1"|upper }}</span><div>{{ user.username }}<small>{{ user.get_role_display }}</small></div></a>
+{% else %}<a href="/login/" class="signin">Log in</a><a class="btn btn-primary signup" href="/register/">Get started <i data-lucide="arrow-up-right"></i></a>{% endif %}</div></div></header>
+{% if user.is_authenticated %}
+<aside id="sidebar"><small>Workspace</small>
+<a href="/dashboard/"><i data-lucide="layout-dashboard"></i>Overview</a>
+{% if user.role == 'customer' or user.role == 'officer' %}
+{% if user.role == 'customer' %}<a href="/apply/"><i data-lucide="circle-plus"></i>New application</a>{% else %}<a href="/customers/"><i data-lucide="users"></i>Customers</a>{% endif %}
+<a href="/applications/"><i data-lucide="files"></i>Applications</a>
+<a href="/applications/?state=loans"><i data-lucide="wallet"></i>Loans</a>
+<a href="/documents/"><i data-lucide="folder-lock"></i>Documents</a>
+<a href="/notices/"><i data-lucide="bell"></i>Notifications</a>
+{% if user.role == 'customer' %}<a href="/profile/"><i data-lucide="user-round"></i>My profile</a>{% endif %}
+{% else %}<a href="/events/"><i data-lucide="activity"></i>Activity log</a>
+{% if user.role == 'auditor' %}<a href="/applications/"><i data-lucide="file-check-2"></i>Decisions</a>{% else %}<a href="/operations/"><i data-lucide="settings"></i>Operations</a>{% endif %}{% endif %}
+<small>Account</small><a href="/replace/"><i data-lucide="smartphone"></i>Replace device</a>
+<form action="/logout/" method="post">{% csrf_token %}<button><i data-lucide="log-out"></i>Log out</button></form></aside>
+{% endif %}
+<main id="main">{% if user.is_authenticated %}<div class="crumb"><span>{{ user.get_role_display }}</span> / &nbsp; {{ title|default:'Home' }}<b>Fictional demo</b></div>{% endif %}
+<div id="feedback" role="status">{% for message in messages %}<div class="alert alert-info">{{ message }}</div>{% endfor %}</div>
+{% block content %}{% endblock %}</main>
+<footer><div class="wrap"><span>SecureVault Micro-Finance</span><span>Educational demo · Fictional data only · No real transactions</span></div></footer>
+</body></html>

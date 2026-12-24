@@ -1,0 +1,20 @@
+[Unit]
+Description=SecureVault Django lab
+After=network.target
+[Service]
+User=sv
+Group=www-data
+WorkingDirectory=/opt/securevault
+EnvironmentFile=/etc/securevault.env
+RuntimeDirectory=securevault
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/opt/sv-venv/bin/gunicorn vault.wsgi:application --bind unix:/run/securevault/web.sock --umask 007 --workers 1 --threads 2 --timeout 60
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/securevault
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

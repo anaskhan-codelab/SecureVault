@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}{% block content %}
+<div class="landing"><section class="wrap hero">
+<div><div class="flag"><span></span> Micro-finance simulator</div>
+<h1>Small loans.<br><em>Clear next steps.</em></h1>
+<p>Apply for a loan, follow its progress and see exactly what’s due. All in one private workspace.</p>
+<div class="buttons"><a class="btn btn-primary" href="{% if user.is_authenticated %}/dashboard/{% else %}/register/{% endif %}">{% if user.is_authenticated %}Open dashboard{% else %}Get started{% endif %} <i data-lucide="arrow-right"></i></a><a class="btn secondary" href="#calculator"><i data-lucide="calculator"></i> Estimate payments</a></div>
+<small><i data-lucide="info"></i> Fictional accounts and funds for classroom use.</small></div>
+<img class="hero-art" src="{% static 'vault.svg' %}" alt="Blue security vault with a check-mark shield and golden coins"></section></div>
+<section class="wrap band" id="services"><div class="eyebrow">Our services</div><h2>From application to final payment</h2>
+<div class="grid3"><article><i data-lucide="file-pen-line"></i><h3>Apply online</h3><p>Request 100 to 50,000 simulation credits. Add a supporting document from your phone.</p></article>
+<article><i data-lucide="list-checks"></i><h3>Follow each decision</h3><p>Check your status, see the officer’s explanation and find updates in your notifications.</p></article>
+<article><i data-lucide="calendar-days"></i><h3>Plan repayments</h3><p>Check upcoming installments, review receipts and download a PDF statement.</p></article></div></section>
+<section id="calculator" class="wrap"><div class="sheet calculator"><div><div class="eyebrow">Loan calculator</div><h2>Estimate your payments</h2><p>Zero interest and no fees. Installments fall every 30 days. SVC are fictional credits.</p>
+<label for="amount">Amount in SVC</label><input type="number" id="amount" min="100" max="50000" step=".01" value="12000"><label for="months">Installments</label><input id="months" type="range" min="1" max="12" value="6"></div><div class="estimate" aria-live="polite"><i data-lucide="wallet"></i><p id="term"></p><h2 id="value"></h2><small id="last"></small></div></div></section>
+<section class="wrap band" id="security"><div class="eyebrow">Security</div><h2>How SecureVault protects your information</h2><p>SecureVault is a fictional lender built for an information security lab. Each demonstration account uses an authenticator app. Sensitive records and documents are encrypted, and the service signs final decisions so changes can be detected.</p><a class="btn secondary" href="/login/">Log in to SecureVault <i data-lucide="arrow-right"></i></a></section>{% endblock %}

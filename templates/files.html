@@ -1,0 +1,1 @@
+{% for d in documents %}<div class="line"><span>Case #{{ d.application_id }} · {{ d.created|date:"d M Y H:i" }} UTC</span><a href="{% url 'download' d.pk %}">View PNG</a><a href="{% url 'download' d.pk %}?save=1">Download</a></div>{% empty %}<p>No documents yet.</p>{% endfor %}

@@ -1,0 +1,16 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 5.2.20 3.53.1 51.0.1
+model name	: AMD EPYC 9V74 80-Core Processor
+MemTotal:       18440076 kB
+cpu.max 400000 100000
+memory.max 17179869184
+Logical CPUs 5 trials 10 customers 500
+Argon2 settings m=102400,t=2,p=8
+Argon2id verification            median  122.19719 ms   p95  184.71458 ms
+AES-256-GCM encrypt 1 KiB        median    0.00125 ms   p95    0.00425 ms
+AES-256-GCM decrypt 1 KiB        median    0.00081 ms   p95    0.00138 ms
+RSA-3072 OAEP wrap               median    0.04206 ms   p95    0.08366 ms
+RSA-3072 OAEP unwrap             median    0.73262 ms   p95    0.81878 ms
+RSA-3072 PSS sign                median    0.82287 ms   p95    1.05490 ms
+RSA-3072 PSS verify              median    0.08227 ms   p95    0.12352 ms
+Django officer dashboard         median   28.03036 ms   p95   35.52639 ms
+Approval with rollback           median   10.96696 ms   p95   16.69175 ms

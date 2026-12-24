@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SecureVault | Security design note</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#203857;background:#eef4fc;font:11pt/1.46 Arial,sans-serif}
+section{position:relative;background:white;width:210mm;height:296.7mm;padding:16mm 18mm;margin:0 auto;break-after:page}section:last-of-type{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#415e85}header{padding-bottom:12px;border-bottom:1px solid #c5d5e9}header b{display:flex;align-items:center;font-size:13pt;color:#122949}header img{width:24px;margin-right:8px}
+footer{position:absolute;bottom:13mm;left:18mm;right:18mm;border-top:1px solid #c5d5e9;padding-top:10px}
+h1,h2,h3{color:#0b2549;line-height:1.13}h1{font-size:27pt;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:14pt;margin:22px 0 6px}p{margin:6px 0 11px}strong{color:#134bc0}.lead{font-size:13pt;color:#2856a3;line-height:1.4}
+aside{padding:14px 18px;background:#edf4ff;margin:16px 0;border-left:4px solid #1a63de}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:10.5pt}td,th{vertical-align:top;text-align:left;padding:10px;border-bottom:1px solid #cbd9eb}th{background:#112f58;color:white}td:first-child{font-weight:bold;color:#113675;width:24%}
+@media print{body{background:white}section{margin:0}}
+</style></head><body>
+<section><header><b><img src="../static/logo.svg">SecureVault Micro-Finance</b>CSC232 &nbsp; / &nbsp; FALL 2026</header>
+<h1>Who can open a loan record?</h1><p class="lead">A customer should be able to apply on a phone. An officer should be able to decide quickly. Neither needs access to the whole portfolio.</p>
+<p>SecureVault models a small lender onboarding 500 fictional customers. The internal service runs on an isolated server with a staff workstation and a monitoring workstation. The separate online demonstration uses independent keys, accounts and data.</p>
+<table><tr><th>Stakeholder</th><th>Decision and consequence</th></tr>
+<tr><td>Customer</td><td>The server filters by owner before decrypting a record. Customers can update contact details. Identity corrections need staff review.</td></tr>
+<tr><td>Loan officer</td><td>One assignment covers each customer’s cases. Reassignment moves access immediately, so a former officer loses even historical access.</td></tr>
+<tr><td>Auditor</td><td>Read-only event references and signed outcomes let auditors check a decision. They cannot inspect income, payment values or free-text remarks.</td></tr>
+<tr><td>IT administrator</td><td>IT monitors failures and assignments. A separate administrator must approve privilege or account changes. Neither has a financial view.</td></tr></table>
+<h2>Why role checks alone fall short</h2>
+<p>Two officers have the same job. Only one should see a particular customer. Each request checks its method and role, then checks ownership or assignment in the database. The same filter applies to charts, searches and files. Customer-controlled sharing would weaken oversight. Mandatory clearance labels would add work without modelling assignment.</p>
+<h2>What crosses the server boundary</h2>
+<p>The browser sends form data over HTTPS. Nginx terminates TLS and passes plaintext to Gunicorn over a local socket. Django enforces access and encrypts private content before storage. SQLite keeps relationships, case state and dates visible for queries. A trusted machine operator can access the process and keys, which makes host protection essential.</p>
+<aside><strong>Operational choice.</strong> SQLite keeps maintenance small and serializes financial writes. A long audit check can delay another request. Sustained concurrent traffic would justify PostgreSQL and an independent log service.</aside>
+<footer><span>COMSATS University Islamabad &nbsp; / &nbsp; Information Security</span><b>01 &nbsp; / &nbsp; 03</b></footer></section>
+<section><header><b><img src="../static/logo.svg">SecureVault Micro-Finance</b>CONTROL DESIGN</header>
+<h1>From sign-in to a signed decision</h1>
+<p class="lead">Access checks prevent unauthorized actions. Signatures and an authenticated event chain reveal changes made outside those checks.</p>
+<h2>1 &nbsp; Verify both factors</h2>
+<p>Django verifies a salted Argon2id hash. Reversible password storage would expose every password if its key leaked. A five-minute pending session grants no business access. The service accepts a fresh time-based code or consumes a hashed recovery code. Five failures in a ten-minute window block that account and stage until the window ends.</p>
+<p>Officers complete MFA at login. Asking for a new code on each decision would slow a queue. The trade-off is exposure on an unlocked workstation. Short screen locks, a 15-minute idle limit and an eight-hour maximum session reduce this risk. Password resets preserve MFA. A role change invalidates older sessions.</p>
+<h2>2 &nbsp; Protect content and keys separately</h2>
+<p>AES-256-GCM protects profiles, applications, remarks, receipts, documents and authenticator secrets. Each envelope uses a random 96-bit nonce and binds the field and row to its authentication tag. RSA-3072 with OAEP and SHA-256 wraps the short data key. Bulk RSA encryption would be slow and unsuitable for large documents. Retaining older key versions makes previous records readable after rotation.</p>
+<h2>3 &nbsp; Make an approval verifiable</h2>
+<p>A second RSA key signs a canonical representation with PSS and SHA-256. The signature binds both parties, terms, decision, reason and time. The service signs, and the log attributes the action to an authenticated officer. A public digest alone would let an editor replace both text and digest. A bad signature blocks the affected loan.</p>
+<p>Approval creates one loan and its schedule in the same transaction. A rejection creates none. Integer minor units keep totals exact. The final installment absorbs rounding. A failed audit write rolls back the change.</p>
+<h2>4 &nbsp; Preserve evidence without exposing customers</h2>
+<p>HMAC-SHA-256 binds each event to its sequence, predecessor and accessed record IDs. Auditors can verify the chain and export a filtered CSV. A checkpoint on the monitor can expose truncation through that point. Later tail deletion may remain invisible. An attacker who controls the host and keys can forge new evidence.</p>
+<footer><span>Security design note &nbsp; / &nbsp; Fictional lending service</span><b>02 &nbsp; / &nbsp; 03</b></footer></section>
+<section><header><b><img src="../static/logo.svg">SecureVault Micro-Finance</b>EVALUATION</header>
+<h1>What the evidence supports</h1>
+<p class="lead">The local tests exercised conflicting requests, unauthorized access and damaged records. The three-machine lab still needs direct observation.</p>
+<table><tr><th>Local benchmark</th><th>Median</th><th>95th percentile</th><th>Design implication</th></tr>
+<tr><td>Argon2id check</td><td>155.0 ms</td><td>265.7 ms</td><td>Pay this cost at sign-in.</td></tr>
+<tr><td>RSA-PSS signing</td><td>1.09 ms</td><td>1.55 ms</td><td>Sign each final decision.</td></tr>
+<tr><td>Officer dashboard</td><td>41.8 ms</td><td>61.9 ms</td><td>Measure again on the VM.</td></tr>
+<tr><td>Approval</td><td>15.8 ms</td><td>25.6 ms</td><td>Keep checks in one transaction.</td></tr></table>
+<p>Fifteen warm trials used an AMD EPYC Cloud guest with a four-core quota and 16 GiB memory limit. Approval includes a rollback. Times exclude network latency and human review. The 100 MiB Argon2 memory cost constrains parallel logins. These measurements support a small demonstration, with no claim about production throughput.</p>
+<h2>Office network and endpoints</h2>
+<p>The firewall allows only two clients on ports 80 and 443. HTTP redirects to trusted HTTPS. No database port or remote shell is required. Use signed updates, separate accounts and automatic screen locks. Wireshark can show encrypted traffic, but encryption alone cannot reveal a false address claim.</p>
+<p>The monitor flags two conflicting server MAC observations in ten seconds. The normal fixture produced zero alerts and the conflicting fixture produced one. The threshold tolerates a single stray observation but misses slower changes. Verify the MAC on the server before isolating a guest. Capture and firewall evidence remain pending.</p>
+<h2>People and recovery</h2>
+<p>A fictional deadline adds pressure to an offline exercise. Advance consent and no credential collection limit realism while protecting volunteers. No message has been sent. Record anonymous outcomes only after consent, then debrief the team.</p>
+<aside><strong>Residual risk.</strong> A compromised endpoint can expose a valid session. One server remains a single point of failure. A separate restore recovered the sample records after rotation. Live failover and hardware-backed keys exceed this classroom scope.</aside>
+<footer><span>Evidence &nbsp; / &nbsp; Benchmark, restore and offline ARP results</span><b>03 &nbsp; / &nbsp; 03</b></footer></section>
+</body></html>

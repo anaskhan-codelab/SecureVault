@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620 505" fill="none">
+<defs>
+ <linearGradient id="body" x2=".9" y2="1"><stop stop-color="#6db6ff"/><stop offset=".38" stop-color="#2769fb"/><stop offset=".75" stop-color="#1243d5"/><stop offset="1" stop-color="#08298f"/></linearGradient>
+ <linearGradient id="front" x2=".7" y2="1"><stop stop-color="#559aff"/><stop offset=".45" stop-color="#1763ff"/><stop offset="1" stop-color="#123ebc"/></linearGradient>
+ <linearGradient id="ice" x2="1" y2=".8"><stop stop-color="#fff"/><stop offset=".63" stop-color="#d2e8ff"/><stop offset="1" stop-color="#82aaff"/></linearGradient>
+ <linearGradient id="rim" x2=".9" y2=".7"><stop stop-color="#94bfff"/><stop offset=".4" stop-color="#fcfdff"/><stop offset=".65" stop-color="#6098fb"/><stop offset="1" stop-color="#113cbb"/></linearGradient>
+ <linearGradient id="gold" x2=".9" y2=".6"><stop stop-color="#ffb331"/><stop offset=".3" stop-color="#ffe798"/><stop offset=".63" stop-color="#ffd04b"/><stop offset="1" stop-color="#f39412"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#3d8dff" stop-opacity=".22"/><stop offset="1" stop-color="#74acff" stop-opacity="0"/></radialGradient>
+ <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+ <pattern id="grid" width="58" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 29 0l29 16-29 16Z" stroke="#669aff" stroke-opacity=".17"/></pattern>
+ <g id="coin"><path d="M-50 0v13a50 19 0 0 0 100 0V0" fill="url(#gold)" stroke="#df890b"/><ellipse rx="50" ry="18" fill="#ffdc6c" stroke="#fff3b8" stroke-width="2"/><ellipse rx="38" ry="12" fill="url(#gold)" stroke="#e49817" stroke-width="2"/><path d="m-16 1 11 6L17-6" stroke="#fff2be" stroke-width="4"/></g>
+ <g id="bolt"><circle r="6" fill="#0a2d98"/><circle cx="-1" cy="-2" r="5" fill="url(#ice)"/></g>
+</defs>
+<ellipse cx="308" cy="275" rx="307" ry="228" fill="url(#glow)"/>
+<path d="M5 329 288 155l326 173-289 173Z" fill="url(#grid)"/>
+<g stroke="#5993fa" stroke-opacity=".4" stroke-width="1.3"><ellipse cx="307" cy="250" rx="288" ry="145" transform="rotate(-26 307 250)" stroke-dasharray="5 7"/><path d="m61 360 123 69 65-36m139 37 167-96-63-34M82 202v-57l46-27"/></g>
+<g fill="#3d83ff"><circle cx="82" cy="203" r="5"/><circle cx="553" cy="334" r="5"/><circle cx="185" cy="430" r="5"/><circle cx="128" cy="118" r="5"/></g>
+<ellipse cx="309" cy="395" rx="164" ry="39" fill="#153996" opacity=".32" filter="url(#blur)"/>
+<path d="M137 116q-1-18 18-25l181-48q21-6 39 2l83 37q19 8 19 26v234q0 19-19 25l-97 39-214-52Z" fill="url(#body)"/>
+<path d="m151 98 193-51q13-4 29 2l82 36-103 42Z" fill="url(#ice)" opacity=".68"/>
+<path d="m361 137 109-39v239q0 20-16 25l-93 37Z" fill="#092faa" opacity=".48"/>
+<g transform="matrix(1 .23 0 1 132 89)">
+<rect width="245" height="264" rx="25" fill="url(#front)" stroke="#81baff" stroke-width="3"/>
+<rect x="19" y="19" width="207" height="226" rx="19" fill="#082c9a" stroke="#649aff" stroke-width="2"/>
+<rect x="22" y="26" width="196" height="211" rx="15" fill="url(#front)" stroke="#79adff" stroke-width="2"/>
+<use xlink:href="#bolt" x="43" y="46"/><use xlink:href="#bolt" x="196" y="46"/><use xlink:href="#bolt" x="43" y="218"/><use xlink:href="#bolt" x="196" y="218"/>
+<rect x="207" y="65" width="21" height="49" rx="7" fill="url(#ice)"/><rect x="207" y="153" width="21" height="49" rx="7" fill="url(#ice)"/>
+<circle cx="123" cy="142" r="70" fill="#031e85" opacity=".56"/><circle cx="116" cy="132" r="69" fill="url(#rim)"/>
+<circle cx="109" cy="130" r="64" fill="#0b369f" stroke="url(#ice)" stroke-width="6"/>
+<circle cx="109" cy="130" r="52" stroke="#b8d9ff" stroke-width="7" stroke-dasharray="1.5 5.31"/>
+<circle cx="109" cy="130" r="42" fill="url(#rim)"/><circle cx="103" cy="129" r="38" fill="url(#ice)" stroke="white" stroke-width="2"/>
+<path d="M103 111a11 11 0 0 0-6 20l-3 16h18l-3-16a11 11 0 0 0-6-20" fill="#1036a0"/>
+</g>
+<g transform="translate(475 347)"><use xlink:href="#coin" y="43"/><use xlink:href="#coin" y="26"/><use xlink:href="#coin" y="9"/><use xlink:href="#coin" y="-8"/><use xlink:href="#coin" y="-25"/></g>
+<g transform="translate(405 404)"><use xlink:href="#coin" y="14"/><use xlink:href="#coin"/></g>
+<g transform="translate(416 102) rotate(10)"><path d="M62 0 123 22v42q0 52-61 80Q1 116 1 64V22Z" fill="#5183eb" stroke="#164fd5" stroke-width="4"/><path d="M56 0 115 22v42q0 52-59 80Q-3 116-3 64V22Z" fill="url(#ice)" stroke="#fff" stroke-width="3"/><path d="M56 13 103 31v34q0 40-47 65Q9 105 9 65V31Z" fill="url(#front)"/><path d="m33 70 16 16 32-39" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M110 50q0 25 24 25-24 0-24 25 0-25-24-25 24 0 24-25M528 240q0 20 20 20-20 0-20 20 0-20-20-20 20 0 20-20" fill="#609bff"/>
+</svg>
